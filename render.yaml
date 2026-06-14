@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: vibestream
+    env: node
+    plan: free
+    buildCommand: npm install && npm run db:init && npm run db:seed
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: DATABASE_URL
+        fromDatabase:
+          name: vibestream-db
+          property: connectionString
+
+databases:
+  - name: vibestream-db
+    plan: free
